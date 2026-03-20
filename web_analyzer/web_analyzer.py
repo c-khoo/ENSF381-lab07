@@ -33,6 +33,7 @@ for el in words:
         word_dictionary[el] += 1
 ordered = {k: v for k, v in sorted(word_dictionary.items(), reverse = True, key=lambda item: item[1])}
 top5 = dict(itertools.islice(ordered.items(), 5))
+print("the most popular words:")
 print(top5)
 
 
@@ -47,8 +48,12 @@ print(f"Text \"{txt_to_find}\" was found {count_words} times on the page")
 #6
 max_len = 0
 for p in paragraphs:
-    max_len = max(len(p.get_text().split()), max_len)
-print(max_len)
+    max_len = max(len(re.findall(r'\b\w+\b', p.get_text())), max_len)
+if max_len < 5:
+    print(f"the biggest paragraph is {max_len} words long, which is lower than the required threshold of 5 words")
+else:
+    print(f"The biggest paragraph has {max_len} words")
+
 
 #7
 import matplotlib.pyplot as plt 
